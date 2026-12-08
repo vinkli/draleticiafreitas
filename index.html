@@ -10,7 +10,7 @@
 <meta name="geo.region" content="BR-MG">
 <meta name="geo.placename" content="Belo Horizonte">
 <meta name="theme-color" content="#A64D6E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://www.draleticiafreitas.com.br/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -330,7 +330,7 @@ h3{font-size:1.15rem}
   <div class="hero__blob blob-b"></div>
   <div class="wrap hero__inner reveal">
     <div class="hero__photo">
-      <img src="avatar-sm.jpg" width="118" height="118" alt="Dra. Letícia Freitas, pediatra em Belo Horizonte" onerror="this.remove()">
+      <img src="avatar-sm.jpg" width="118" height="118" alt="Dra. Letícia Freitas, pediatra em Belo Horizonte" data-fallback-remove>
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
     </div>
     <h1>Dra. Letícia Freitas, pediatra em Belo Horizonte</h1>
@@ -452,7 +452,7 @@ h3{font-size:1.15rem}
   <div class="wrap">
     <div class="about">
       <div class="about__photo reveal">
-        <img src="leticia.jpg" width="600" height="450" alt="Dra. Letícia Freitas, médica pediatra em Belo Horizonte · CRM-MG 78.123" loading="lazy" onerror="this.remove()">
+        <img src="leticia.jpg" width="600" height="450" alt="Dra. Letícia Freitas, médica pediatra em Belo Horizonte · CRM-MG 78.123" loading="lazy" data-fallback-remove>
         <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
       </div>
       <div class="reveal">
@@ -582,112 +582,6 @@ h3{font-size:1.15rem}
   </div>
 </div>
 
-<script>
-(function(){
-  "use strict";
-  // Alias do FormSubmit (o e-mail real de destino fica oculto por este token).
-  var LEAD_ENDPOINT = "https://formsubmit.co/ajax/14d9d6aa25f73540fadc36d25115f512";
-  var chips = document.querySelectorAll('.phase-chip');
-  var mats  = document.querySelectorAll('.mat');
-  var hint  = document.getElementById('phaseHint');
-  var hints = {
-    gestante:'Fase de montar o ninho: vamos comprar bem, sem exagero.',
-    recem:   'As primeiras semanas: sono trocado, muito colo e algumas dúvidas. Tô aqui.',
-    bebe:    'Descobertas, introdução alimentar, rotina de sono e muita brincadeira que também é estímulo.',
-    crianca: 'Fase das infecções e febres, e das mil perguntas. Respira, tem roteiro.'
-  };
-  var activePhase = null;
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      var phase = chip.getAttribute('data-phase');
-      if(activePhase === phase){
-        activePhase = null;
-        chips.forEach(function(c){c.classList.remove('is-active')});
-        mats.forEach(function(m){m.classList.remove('is-dim')});
-        hint.textContent = 'Toque numa fase para destacar os materiais certos.';
-        return;
-      }
-      activePhase = phase;
-      chips.forEach(function(c){c.classList.toggle('is-active', c===chip)});
-      mats.forEach(function(m){
-        var has = (m.getAttribute('data-phases')||'').indexOf(phase) > -1;
-        m.classList.toggle('is-dim', !has);
-      });
-      hint.textContent = hints[phase] || '';
-    });
-  });
-
-  var modal   = document.getElementById('modal');
-  var formBox = document.getElementById('modalForm');
-  var okBox   = document.getElementById('modalOk');
-  var title   = document.getElementById('modalTitle');
-  var desc    = document.getElementById('modalDesc');
-  var okTitle = document.getElementById('okTitle');
-  var okMsg   = document.getElementById('okMsg');
-  var submitBtn = document.getElementById('submitLead');
-  var currentMaterial = 'material';
-  var lastFocused = null;
-  function openModal(material){
-    lastFocused = document.activeElement;
-    currentMaterial = material;
-    title.textContent = 'Receber: ' + material;
-    desc.textContent  = 'Deixa seu contato que eu te mando ' + material.toLowerCase() + ' agora, sem custo.';
-    formBox.style.display = 'block'; okBox.style.display = 'none'; okBox.classList.remove('err');
-    submitBtn.disabled = false; submitBtn.textContent = 'Me enviar agora';
-    modal.classList.add('open'); document.body.style.overflow = 'hidden';
-    setTimeout(function(){document.getElementById('nome').focus()}, 100);
-  }
-  function closeModal(){ modal.classList.remove('open'); document.body.style.overflow = ''; if(lastFocused && lastFocused.focus){ lastFocused.focus(); } }
-  document.querySelectorAll('[data-open-modal]').forEach(function(btn){
-    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-material') || 'material'); });
-  });
-  document.querySelectorAll('[data-close-modal]').forEach(function(el){ el.addEventListener('click', closeModal); });
-  document.addEventListener('keydown', function(e){
-    if(e.key==='Escape'){ closeModal(); return; }
-    if(e.key==='Tab' && modal.classList.contains('open')){
-      var f = Array.prototype.filter.call(
-        modal.querySelectorAll('a[href], button:not([disabled]), input:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'),
-        function(el){ return el.offsetParent !== null; }
-      );
-      if(!f.length) return;
-      var first = f[0], last = f[f.length-1];
-      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-    }
-  });
-
-  function showSuccess(nome){
-    formBox.style.display='none'; okBox.classList.remove('err'); okBox.style.display='block';
-    okBox.querySelector('.check').textContent='✓';
-    okTitle.textContent='Prontinho! 💛';
-    okMsg.textContent='Prontinho, ' + nome.split(' ')[0] + '! Já recebi seu contato e te mando o material. Enquanto isso, dá uma olhada nos outros aqui do site.';
-  }
-  function showError(){
-    formBox.style.display='none'; okBox.classList.add('err'); okBox.style.display='block';
-    okBox.querySelector('.check').textContent='✕';
-    okTitle.textContent='Deu um probleminha no envio';
-    okMsg.innerHTML='Não consegui registrar seu contato agora. Me chama no WhatsApp que eu te mando o material na hora 💛<br><br><a class="btn btn-primary" href="https://wa.me/5531989947443?text=Ol%C3%A1!%20Quero%20receber%20o%20material%20do%20site" target="_blank" rel="noopener">Falar no WhatsApp</a>';
-  }
-  submitBtn.addEventListener('click', function(){
-    var nome=document.getElementById('nome').value.trim();
-    var email=document.getElementById('email').value.trim();
-    var whats=document.getElementById('whats').value.trim();
-    if(document.getElementById('_honey').value){ closeModal(); return; }
-    if(!nome || !email || !whats){ alert('Preenche seu nome, e-mail e WhatsApp pra eu conseguir te enviar 💛'); return; }
-    if(email.indexOf('@')<1){ alert('Confere seu e-mail, parece incompleto 💛'); return; }
-    submitBtn.disabled=true; submitBtn.textContent='Enviando...';
-    fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({Nome:nome,"E-mail":email,WhatsApp:whats,"Interesse":"Receber o "+currentMaterial.toLowerCase(),"Origem":location.href,_subject:'Lead do site: Receber o '+currentMaterial.toLowerCase(),_template:'table'})})
-    .then(function(r){ return r.json().then(function(j){return {ok:r.ok,j:j};}, function(){return {ok:r.ok,j:{}};}); })
-    .then(function(res){ if(res.ok && String(res.j.success)!=='false'){ showSuccess(nome); } else { showError(); } })
-    .catch(function(){ showError(); });
-  });
-
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-  } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
-})();
-</script>
+<script src="/js/home.js" defer></script>
 </body>
 </html>
