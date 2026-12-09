@@ -7,7 +7,7 @@
 <meta name="description" content="Lista de enxoval de bebê por categoria, sugerida por uma pediatra: o que vale a pena, quanto comprar e o que você pode pular. Por Dra. Letícia Freitas (CRM-MG 78.123).">
 <meta name="author" content="Dra. Letícia Freitas">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://www.draleticiafreitas.com.br/enxoval.html">
 <meta name="theme-color" content="#A64D6E">
@@ -289,22 +289,6 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.14;let
   <p class="aviso">Os materiais e conteúdos deste site têm caráter informativo e não substituem a consulta, o diagnóstico ou o tratamento individualizado por um profissional de saúde. Em caso de emergência, procure atendimento imediato.</p>
 </footer>
 
-<script>
-(function(){
-  "use strict";
-  var buttons = document.querySelectorAll('.mbtn');
-  var cats = document.querySelectorAll('.cat');
-  buttons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var f = btn.getAttribute('data-filter');
-      buttons.forEach(function(b){ b.classList.toggle('is-active', b===btn); });
-      cats.forEach(function(c){
-        c.classList.toggle('hidden', !(f==='all' || c.getAttribute('data-cat')===f));
-      });
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-  });
-})();
-</script>
+<script src="/js/enxoval.js" defer></script>
 </body>
 </html>
