@@ -1,0 +1,14 @@
+{
+  "_comment": "Fonte unica dos dados publicos do site. Nao contem segredos. Usado por tools/check_site.py para garantir consistencia entre paginas e dados estruturados. Atualize aqui e rode a verificacao.",
+  "canonical_host": "https://www.draleticiafreitas.com.br",
+  "whatsapp_e164": "5531989947443",
+  "whatsapp_display": "(31) 98994-7443",
+  "endereco": "Avenida do Contorno, 9215",
+  "cidade": "Belo Horizonte",
+  "uf": "MG",
+  "crm_mg": "78123",
+  "rqe": "57967",
+  "instagram": "https://www.instagram.com/leticiafreitaspediatra/",
+  "maps": "https://maps.app.goo.gl/YKoZpbCPd6NuQTxb8",
+  "lead_endpoint": "https://formsubmit.co/ajax/14d9d6aa25f73540fadc36d25115f512"
+}
